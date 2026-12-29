@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1-beta.1
+
+- Fixed spawning in mid-air and dropping to the ground: replaced unverified preset coordinates with verified GTA VI Leonida POI locations (Ocean Beach Plaza, Stockyard Industrial, Port Gellhorn Yard, VCIA Airport Apron) and added RAGE collision-streamed, freeze-protected grounded landing (`request_collision_at` + multi-height `ground_z` stabilization) while keeping Current Location anchored right at the player's grounded feet.
+- Fixed Perk-a-Cola machines, Mystery Box, and Barricades not showing up on native PC GTA VI: now spawns real, frozen native GTA VI `1.0.2.1` world props (5 vending machines, military/vintage weapon crate, barricade props) via `spawn_object_on_ground` + `FREEZE_ENTITY_POSITION` (with full cleanup on stop/unload), alongside grounded `scene3d` PBR overlays on VIctory.
+- Fixed 3D markers floating in the air: added per-point `ArenaLayout::snap_all_z` probing real `ground_z` for the arena center, all 5 Perk stations, Mystery Box, all 6 Barricades (and spawn/breach points), all 16 perimeter pylons, and dropped Power-Up orbs (plus periodic re-snapping as perimeter collision settles).
+
 ## v0.1.0
 
 - Initial release of **CoD Black Ops Zombies** for GTA VI (VIper):

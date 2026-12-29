@@ -149,6 +149,66 @@ impl ArenaLayout {
             pylons,
         }
     }
+
+    /// Re-snaps the Z coordinate of the arena center, all 5 Perk-a-Cola stations,
+    /// Mystery Gun Box, all 6 Barricades (including spawn & breach points), and all 16
+    /// perimeter pylons to the real probed ground height at each `(x, y)` coordinate.
+    ///
+    /// Returns the number of points successfully grounded.
+    pub fn snap_all_z(&mut self, mut probe: impl FnMut(f32, f32, f32) -> Option<f32>) -> usize {
+        let mut snapped = 0usize;
+        if let Some(gz) = probe(self.center.x, self.center.y, self.center.z) {
+            self.center.z = gz;
+            snapped += 1;
+        }
+        let ref_z = self.center.z;
+        for ps in &mut self.perks {
+            if let Some(gz) = probe(ps.pos.x, ps.pos.y, ref_z) {
+                ps.pos.z = gz;
+                snapped += 1;
+            }
+        }
+        if let Some(gz) = probe(self.mystery_box.pos.x, self.mystery_box.pos.y, ref_z) {
+            self.mystery_box.pos.z = gz;
+            snapped += 1;
+        }
+        for b in &mut self.barricades {
+            if let Some(gz) = probe(b.pos.x, b.pos.y, ref_z) {
+                b.pos.z = gz;
+                snapped += 1;
+            }
+            if let Some(gz) = probe(b.spawn_pos.x, b.spawn_pos.y, ref_z) {
+                b.spawn_pos.z = gz;
+                snapped += 1;
+            }
+            if let Some(gz) = probe(b.breach_pos.x, b.breach_pos.y, ref_z) {
+                b.breach_pos.z = gz;
+                snapped += 1;
+            }
+        }
+        for p in &mut self.pylons {
+            if let Some(gz) = probe(p.x, p.y, ref_z) {
+                p.z = gz;
+                snapped += 1;
+            }
+        }
+        snapped
+    }
+}
+
+/// Picks the best finite ground Z from a collision probe, terrain heightmap fallback, or hint Z.
+pub fn select_grounded_z(probed: Option<f32>, terrain: Option<f32>, hint_z: f32) -> f32 {
+    if let Some(z) = probed {
+        if z.is_finite() && z > -200.0 && z < 2000.0 {
+            return z;
+        }
+    }
+    if let Some(z) = terrain {
+        if z.is_finite() && z > -200.0 && z < 2000.0 {
+            return z;
+        }
+    }
+    hint_z
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -254,5 +314,37 @@ mod tests {
         assert!((s1 - 1.0).abs() < 1e-3 && c1.abs() < 1e-3);
         let (s2, c2) = sincos_f32(-7.0 * TAU);
         assert!(s2.abs() < 1e-3 && (c2 - 1.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn snap_all_z_grounds_every_station_on_sloped_terrain() {
+        let center = Vec3::new(0.0, 0.0, 50.0); // intentionally floating initial Z
+        let mut layout = ArenaLayout::build(center, 36.0);
+        // Sloped ground plane: z = 10.0 + 0.1 * x - 0.05 * y
+        let n = layout.snap_all_z(|x, y, _| Some(10.0 + 0.1 * x - 0.05 * y));
+        // 1 center + 5 perks + 1 box + 6*3 barricades + 16 pylons = 41 points
+        assert_eq!(n, 41);
+        assert!((layout.center.z - 10.0).abs() < 1e-3);
+        for ps in &layout.perks {
+            let expected = 10.0 + 0.1 * ps.pos.x - 0.05 * ps.pos.y;
+            assert!((ps.pos.z - expected).abs() < 1e-3);
+        }
+        let box_exp = 10.0 + 0.1 * layout.mystery_box.pos.x - 0.05 * layout.mystery_box.pos.y;
+        assert!((layout.mystery_box.pos.z - box_exp).abs() < 1e-3);
+        for b in &layout.barricades {
+            let exp = 10.0 + 0.1 * b.pos.x - 0.05 * b.pos.y;
+            assert!((b.pos.z - exp).abs() < 1e-3);
+        }
+        for p in &layout.pylons {
+            let exp = 10.0 + 0.1 * p.x - 0.05 * p.y;
+            assert!((p.z - exp).abs() < 1e-3);
+        }
+    }
+
+    #[test]
+    fn select_grounded_z_prefers_collision_then_terrain_then_hint() {
+        assert_eq!(select_grounded_z(Some(12.5), Some(11.0), 50.0), 12.5);
+        assert_eq!(select_grounded_z(None, Some(11.0), 50.0), 11.0);
+        assert_eq!(select_grounded_z(Some(f32::NAN), None, 50.0), 50.0);
     }
 }

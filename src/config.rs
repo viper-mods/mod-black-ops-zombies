@@ -44,22 +44,22 @@ impl ArenaPreset {
     pub fn label(self) -> &'static str {
         match self {
             Self::CurrentPosition => "Current Location",
-            Self::ViceDocks => "Vice City Docks",
-            Self::Scrapyard => "Leonida Scrapyard",
-            Self::WarehouseYard => "Warehouse Yard",
-            Self::OceanCourtyard => "Ocean Courtyard",
+            Self::ViceDocks => "Ocean Beach Plaza",
+            Self::Scrapyard => "Stockyard Industrial",
+            Self::WarehouseYard => "Port Gellhorn Yard",
+            Self::OceanCourtyard => "VCIA Airport Apron",
         }
     }
 
-    /// World coordinates for preset arenas (`None` = anchor at player's current position).
+    /// Verified GTA VI Leonida / Vice City coordinates (`None` = anchor at player's grounded position).
     pub fn coords(self) -> Option<(f32, f32, f32)> {
         match self {
             Self::CurrentPosition => None,
-            // Open coastal/industrial Vice City coordinates (ground Z auto-snapped at match start).
-            Self::ViceDocks => Some((840.0, -2960.0, 6.0)),
-            Self::Scrapyard => Some((-465.0, -1710.0, 19.0)),
-            Self::WarehouseYard => Some((745.0, -1355.0, 26.0)),
-            Self::OceanCourtyard => Some((-1390.0, -1080.0, 5.0)),
+            // Verified GTA VI 1.0.2.1 Leonida POI coordinates (collision streamed + ground_z probed on arrival).
+            Self::ViceDocks => Some((1800.4, 43.3, 4.2)),
+            Self::Scrapyard => Some((-443.7, 1766.1, 3.1)),
+            Self::WarehouseYard => Some((-6346.8, 3364.9, 6.7)),
+            Self::OceanCourtyard => Some((-1726.4, -487.0, 4.7)),
         }
     }
 }
