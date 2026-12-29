@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CoD Black Ops Zombies Settings</title>
+<style>
+  :root {
+    --bg: transparent;
+    --card: rgba(255, 255, 255, 0.045);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f4f6fb;
+    --muted: #9aa4b8;
+    --accent: #ff4438;
+    --accent-dim: rgba(255, 68, 56, 0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .title { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(255, 68, 56, 0.38);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--accent);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .row:last-child { border-bottom: none; }
+  .label { display: flex; flex-direction: column; }
+  .label small { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .ctrl { display: flex; align-items: center; gap: 8px; }
+  input[type="range"] { width: 130px; accent-color: var(--accent); }
+  input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  select {
+    background: rgba(16, 22, 34, 0.92);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .val { min-width: 60px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  button {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(255, 68, 56, 0.45);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: rgba(255, 68, 56, 0.28); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">CoD Black Ops Zombies</div>
+    <span class="badge">v0.1.0 &middot; Rounds &bull; Perks &bull; Mystery Box &bull; Hellhounds</span>
+  </div>
+
+  <div class="card">
+    <h3>Survival Arena &amp; Boundary</h3>
+    <div class="row">
+      <div class="label">
+        <span>Arena Location Preset</span>
+        <small>Anchor at your current position or warp to a preset Vice City arena</small>
+      </div>
+      <div class="ctrl">
+        <select id="arena_preset">
+          <option value="0" selected>Current Location</option>
+          <option value="1">Vice City Docks</option>
+          <option value="2">Leonida Scrapyard</option>
+          <option value="3">Warehouse Yard</option>
+          <option value="4">Ocean Courtyard</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">
+        <span>Playable Arena Radius</span>
+        <small>Soft-leashed boundary with 3D perimeter pylons (22&ndash;75 m)</small>
+      </div>
+      <div class="ctrl">
+        <input id="arena_radius" type="range" min="22" max="75" step="1" value="38">
+        <span id="arena_radius_val" class="val">38 m</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">
+        <span>3D PBR World Markers</span>
+        <small>Perk-a-Cola machines, Mystery Box sky beam, barricade planks &amp; power-ups</small>
+      </div>
+      <div class="ctrl">
+        <input id="show_3d_markers" type="checkbox" checked>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Wave &amp; Economy Settings</h3>
+    <div class="row">
+      <div class="label">
+        <span>Difficulty</span>
+        <small>Scales zombie HP, wave density &amp; every-5-round Hellhound/Mini-Boss toughness</small>
+      </div>
+      <div class="ctrl">
+        <select id="difficulty">
+          <option value="0" selected>Classic</option>
+          <option value="1">Hardcore (+35% HP)</option>
+          <option value="2">Casual (-25% HP)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">
+        <span>Starting Round</span>
+        <small>Every 5th round spawns Hellhounds + an Armored Mini-Boss (1&ndash;20)</small>
+      </div>
+      <div class="ctrl">
+        <input id="starting_round" type="range" min="1" max="20" step="1" value="1">
+        <span id="starting_round_val" class="val">Round 1</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">
+        <span>Starting Points</span>
+        <small>Mystery Box costs 950 PTS; Perks cost 1500&ndash;3000 PTS</small>
+      </div>
+      <div class="ctrl">
+        <input id="starting_points" type="range" min="500" max="5000" step="500" value="500">
+        <span id="starting_points_val" class="val">500 PTS</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">
+        <span>Max Active Zombies</span>
+        <small>Simultaneous live enemies inside the arena (8&ndash;24)</small>
+      </div>
+      <div class="ctrl">
+        <input id="max_active_zombies" type="range" min="8" max="24" step="2" value="16">
+        <span id="max_active_zombies_val" class="val">16</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span id="status">Ready &middot; Open Mod Menu via VIper Key Bindings</span>
+    <button id="reset_btn" type="button">Reset Defaults</button>
+  </div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    "zombies.arena_preset": 0,
+    "zombies.arena_radius": 38,
+    "zombies.starting_points": 500,
+    "zombies.starting_round": 1,
+    "zombies.max_active_zombies": 16,
+    "zombies.difficulty": 0,
+    "zombies.show_3d_markers": true,
+  };
+  let parsed = { keys: {}, mod: {} };
+  const $ = (id) => document.getElementById(id);
+
+  function refreshLabels() {
+    $("arena_radius_val").textContent = $("arena_radius").value + " m";
+    $("starting_round_val").textContent = "Round " + $("starting_round").value;
+    $("starting_points_val").textContent = $("starting_points").value + " PTS";
+    $("max_active_zombies_val").textContent = $("max_active_zombies").value;
+  }
+
+  function applyParsed(cfg) {
+    parsed = cfg && typeof cfg === "object" ? cfg : { keys: {}, mod: {} };
+    if (!parsed.mod) parsed.mod = {};
+    const m = parsed.mod;
+    $("arena_preset").value = String(m["zombies.arena_preset"] ?? DEFAULTS["zombies.arena_preset"]);
+    $("arena_radius").value = m["zombies.arena_radius"] ?? DEFAULTS["zombies.arena_radius"];
+    $("starting_points").value = m["zombies.starting_points"] ?? DEFAULTS["zombies.starting_points"];
+    $("starting_round").value = m["zombies.starting_round"] ?? DEFAULTS["zombies.starting_round"];
+    $("max_active_zombies").value = m["zombies.max_active_zombies"] ?? DEFAULTS["zombies.max_active_zombies"];
+    $("difficulty").value = String(m["zombies.difficulty"] ?? DEFAULTS["zombies.difficulty"]);
+    $("show_3d_markers").checked = Boolean(m["zombies.show_3d_markers"] ?? DEFAULTS["zombies.show_3d_markers"]);
+    refreshLabels();
+  }
+
+  async function save() {
+    refreshLabels();
+    if (!parsed.mod) parsed.mod = {};
+    parsed.mod["zombies.arena_preset"] = Number($("arena_preset").value);
+    parsed.mod["zombies.arena_radius"] = Number($("arena_radius").value);
+    parsed.mod["zombies.starting_points"] = Number($("starting_points").value);
+    parsed.mod["zombies.starting_round"] = Number($("starting_round").value);
+    parsed.mod["zombies.max_active_zombies"] = Number($("max_active_zombies").value);
+    parsed.mod["zombies.difficulty"] = Number($("difficulty").value);
+    parsed.mod["zombies.show_3d_markers"] = Boolean($("show_3d_markers").checked);
+    if (window.viperMod && window.viperMod.saveParsed) {
+      await window.viperMod.saveParsed(parsed);
+      $("status").textContent = "Saved to viper_black_ops_zombies.toml";
+    }
+  }
+
+  ["arena_preset", "arena_radius", "starting_points", "starting_round", "max_active_zombies", "difficulty", "show_3d_markers"]
+    .forEach((id) => {
+      $(id).addEventListener("input", refreshLabels);
+      $(id).addEventListener("change", save);
+    });
+
+  $("reset_btn").addEventListener("click", () => {
+    applyParsed({ keys: parsed.keys || {}, mod: Object.assign({}, DEFAULTS) });
+    save();
+  });
+
+  if (window.viperMod) {
+    window.viperMod.getParsed().then(applyParsed).catch(() => applyParsed({ keys: {}, mod: DEFAULTS }));
+    if (window.viperMod.onConfig) {
+      window.viperMod.onConfig(() => window.viperMod.getParsed().then(applyParsed));
+    }
+  } else {
+    applyParsed({ keys: {}, mod: DEFAULTS });
+  }
+})();
+</script>
+</body>
+</html>

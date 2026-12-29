@@ -1,0 +1,28 @@
+[package]
+name = "viper-black-ops-zombies"
+description = "Call of Duty Black Ops Zombies survival minigame for GTA VI (VIper): progressive rounds, all 5 Perk-a-Cola machines, Mystery Gun Box, every-5-round Hellhounds & Armored Mini-Bosses, classic Power-Up drops, repairable barricades, soft-leashed arena boundary, live HUD, in-game mod menu, and custom launcher UI."
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_black_ops_zombies"
+crate-type = ["cdylib"]
+
+[dependencies]
+viper = { git = "https://github.com/viper-community/viper", rev = "084941115bf3ecf094859086ca571f92e527bb08" }
+viper-rt = { git = "https://github.com/viper-community/viper", rev = "084941115bf3ecf094859086ca571f92e527bb08" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

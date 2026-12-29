@@ -1,0 +1,7 @@
+id = "black-ops-zombies"
+dll = "viper_black_ops_zombies.dll"
+ui = "viper_black_ops_zombies.ui.html"
+name = "CoD Black Ops Zombies"
+description = "Round-based CoD Black Ops Zombies survival minigame for GTA VI: soft-leashed playable arena boundary, all 5 Perk-a-Cola machines (Juggernog, Speed Cola, Double Tap, Quick Revive, Stamin-Up), 950-pt Mystery Gun Box with sky beam, every-5-round Hellhounds & Armored Mini-Bosses, classic Power-Up drops (Max Ammo, Insta-Kill, Double Points, Nuke, Carpenter), 6 repairable perimeter barricades, live HUD, in-game mod menu, and custom launcher UI."
+license = "GPL-3.0-or-later"
+abi = 2
